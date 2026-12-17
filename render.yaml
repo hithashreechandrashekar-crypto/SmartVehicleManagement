@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: smart-vehicle-management
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Vehicle Management System</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>SmartVehicle</h2>
+
+        <nav>
+            <a href="#" class="active" onclick="showPage('dashboard'); return false;">Dashboard</a>
+            <a href="#" onclick="showPage('add'); return false;">Add Vehicle</a>
+            <a href="#" onclick="showPage('vehicles'); return false;">View Vehicles</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+
+        <header>
+            <h1>Smart Vehicle Management</h1>
+            <p>Manage your vehicles in one place.</p>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page">
+            <h2>Dashboard</h2>
+
+            <div class="welcome-card">
+                <h2>Welcome!</h2>
+                <p>Manage, organize and maintain your vehicle records easily.</p>
+                <button onclick="showPage('add')">+ Add New Vehicle</button>
+            </div>
+        </section>
+
+        <!-- Add and Edit Vehicle -->
+        <section id="add" class="page hidden">
+            <h2 id="formTitle">Add New Vehicle</h2>
+
+            <form id="vehicleForm">
+
+                <label>Vehicle ID</label>
+                <input type="text" id="vehicleId" required>
+
+                <label>Vehicle Name</label>
+                <input type="text" id="vehicleName" required>
+
+                <label>Registration Number</label>
+                <input type="text" id="registration" required>
+
+                <label>Brand</label>
+                <input type="text" id="brand" required>
+
+                <label>Model</label>
+                <input type="text" id="model" required>
+
+                <label>Vehicle Type</label>
+                <select id="type" required>
+                    <option value="">Select Type</option>
+                    <option>Car</option>
+                    <option>Bike</option>
+                    <option>Bus</option>
+                    <option>Truck</option>
+                </select>
+
+                <label>Fuel Type</label>
+                <select id="fuel" required>
+                    <option value="">Select Fuel</option>
+                    <option>Petrol</option>
+                    <option>Diesel</option>
+                    <option>Electric</option>
+                    <option>CNG</option>
+                    <option>Hybrid</option>
+                </select>
+
+                <label>Manufacturing Year</label>
+                <input type="number" id="year" min="1900" max="2100" required>
+
+                <label>Vehicle Status</label>
+                <select id="status" required>
+                    <option>Available</option>
+                    <option>Under Maintenance</option>
+                </select>
+
+                <button type="submit" id="saveButton">Save Vehicle</button>
+                <button type="button" id="cancelButton" class="delete-btn hidden">
+                    Cancel
+                </button>
+
+            </form>
+        </section>
+
+        <!-- View Vehicles -->
+        <section id="vehicles" class="page hidden">
+            <h2>All Vehicles</h2>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search by vehicle name or registration number..."
+            >
+
+            <div id="vehicleList"></div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
